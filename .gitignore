@@ -1,0 +1,25 @@
+# Model artifacts are downloaded by the user, never committed
+/models/
+*.ninfer
+*.ninfer.tmp
+
+# Build output
+build/
+build-*/
+out/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs / scratch
+logs/
+*.log
+*.stackdump
+*.tmp

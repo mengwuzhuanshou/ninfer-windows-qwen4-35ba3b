@@ -1,0 +1,52 @@
+Attribution notices — retained per Apache License 2.0, Section 4.
+
+This repository ("NInfer Windows Qwen4-35B-A3B") is licensed under the Apache License 2.0
+(see LICENSE). It depends on, derives from, or references the following third-party work,
+each of which remains under its original terms:
+
+1. Inference engine (source shipped here: src/; binary: bin/ninfer.exe)
+   - NInfer by Neroued, https://github.com/Neroued/ninfer (Apache License 2.0).
+     Build base revision 22fefbb3.
+   - Windows port reference: natpate/ninfer-windows,
+     https://github.com/natpate/ninfer-windows (Apache License 2.0), used as the documented
+     MSVC / vcpkg / Win32 porting reference.
+   - Our local additions, not present upstream:
+       * Win32 I/O layer: IOCP-based async read queue, FILE_FLAG_NO_BUFFERING aligned reads.
+       * Win32 CPU topology discovery and thread affinity.
+       * MSVC 19.38 / CUDA 13.3 build system for the RTX 5090 (sm_120a) targets, including
+         TMA descriptor device blocks, fp8 dot and AVX-512 BF16 fallbacks, static CUDA runtime.
+       * CPU routed_swiglu NVFP4 kernels for both expert geometries used by this artifact
+         (h2560/i640/e512/k10 and h2048/i512/e256/k8).
+       * Qwen4 PLE host/disk placement on Windows.
+       * OpenAI Responses compatibility for agent clients: optional `include` and
+         `reasoning.summary` are accepted and ignored; `reasoning.context`,
+         `reasoning.generate_summary` and `reasoning.mode` remain refused.
+       * Commit-aware Host reservation gate and commit metrics help text.
+
+2. Model artifact (NOT redistributed in this repository; downloaded by the user)
+   - neroued/Qwen4-35B-A3B-NInfer, https://huggingface.co/neroued/Qwen4-35B-A3B-NInfer
+     (Apache License 2.0). Single-file NInfer v3 artifact with offline-calibrated W4A4 NVFP4
+     routed MoE experts, row-scaled FP8 projections, paged NF4 PLE table, Vision encoder, MTP
+     and the integrated DFlash2 draft. The conversion, calibration and quantization are the
+     upstream author's work; this repository neither redistributes nor re-quantizes any weights.
+   - Base model: Qwen/Qwen4-35B-A3B, https://huggingface.co/Qwen/Qwen4-35B-A3B
+     (Apache License 2.0), revision e45bb9529f2e6c3f4c2c91984926a3e1619f296d.
+   - DFlash2 speculative draft model: RadixArk/Qwen4-35B-A3B-Dflash2,
+     https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2
+     (revision cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7).
+
+3. Runtime binaries shipped in bin/ (unmodified build outputs of the vcpkg manifest)
+   - FFmpeg 8 libraries (avformat-62, avcodec-62, avutil-60, swscale-9, swresample-6),
+     libjpeg-turbo (jpeg62), libcurl, zlib — distributed under their respective upstream
+     licenses (LGPL-2.1+ for FFmpeg components as built by vcpkg, IJG/zlib-style for
+     libjpeg-turbo, curl license, zlib license). Source is available from the respective
+     upstream projects and from the vcpkg ports used to build them.
+   - Microsoft Visual C++ runtime (MSVCP140.dll, VCRUNTIME140.dll, VCRUNTIME140_1.dll) —
+     Microsoft redistributable. MSVCP140_ATOMIC_WAIT.dll is not bundled; install the Microsoft
+     Visual C++ 2015-2022 Redistributable (x64).
+
+4. Vendored source trees under src/third_party/ retain their upstream licenses and notices.
+
+5. No third-party trademarks are used to imply endorsement. The model weights must be obtained
+   from the upstream sources above and remain under their own licenses; this repository ships
+   only the Windows engine, its source and the launcher.
