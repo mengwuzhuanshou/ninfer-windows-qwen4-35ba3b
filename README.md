@@ -61,8 +61,9 @@ hf download neroued/Qwen4-35B-A3B-NInfer qwen4_35b_a3b.ninfer --local-dir models
 (or use any downloader and put the file at `models\qwen4_35b_a3b.ninfer`).
 
 Tested with upstream revision `9d2d7d030a6266a15daec5eb447374420c244a95` (34,205,682,944 bytes).
-Upstream's current revision (34,205,684,228 bytes, the 2026-12-07 MTP weight update) is the same
-v3 artifact format and should load as well; please report if it does not.
+Upstream's current revision `1aecb886299af09513dd714caf5c608ea836c24c` (2026-12-07,
+34,205,684,228 bytes, the MTP weight update) is the same v3 artifact format and should load as
+well; please report if it does not.
 
 ## Quick start ｜ 快速开始
 
@@ -122,7 +123,7 @@ This build, one RTX 5090, Windows desktop co-tenants holding ~5 GB of VRAM:
 | Case | Result |
 |---|---|
 | DFlash2 `K=7`, `C=4`, structured-JSONL 16,384-token wave (greedy) | **2,898 tok/s** aggregate, 92.7% acceptance, 2.58 ms/step |
-| Upstream Linux report, same artifact and workload, `C=4` | 2,754 tok/s (different seeds; the port is at parity or slightly above) |
+| Upstream Linux report, same artifact and workload family, `C=4` | 2,754 tok/s (different prompts/seeds — same band, not a controlled A/B) |
 | Real agent traffic (Qoder, 450 requests, `T=1.0 / top_k=20`, 80k–200k context) | **420.9 tok/s** decode aggregate; per request median 398 tok/s (p25 372, p75 431) |
 | Prefill, real traffic | ~24,200 tok/s |
 | TTFT | median 0.12 s, p90 0.36 s |
